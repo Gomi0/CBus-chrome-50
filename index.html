@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      // Polyfill WeakRef / FinalizationRegistry for Chrome < 84 (required by React 19)
+      if (typeof WeakRef === 'undefined') {
+        globalThis.WeakRef = function WeakRef(t) { this._t = t; };
+        globalThis.WeakRef.prototype.deref = function() { return this._t; };
+      }
+      if (typeof FinalizationRegistry === 'undefined') {
+        globalThis.FinalizationRegistry = function() {};
+        globalThis.FinalizationRegistry.prototype.register = function() {};
+        globalThis.FinalizationRegistry.prototype.unregister = function() {};
+      }
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
