@@ -55,7 +55,7 @@ export default function BookingForm() {
     <div>
       {toast && <Toast {...toast} onClose={() => setToast(null)} />}
 
-      <div className="flex items-center gap-3 mb-6">
+      <div className="flex items-center space-x-3 mb-6">
         <button onClick={() => navigate(-1)} className="p-2 rounded-xl hover:bg-gray-100 text-gray-500 transition-colors">
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -162,14 +162,14 @@ export default function BookingForm() {
               {errors.purpose && <p className="mt-1 text-xs text-red-500">{errors.purpose}</p>}
             </div>
 
-            <div className="flex gap-3 pt-1">
+            <div className="flex space-x-3 pt-1">
               <button type="button" onClick={() => navigate(-1)} className="flex-1 py-2.5 border border-gray-200 text-gray-600 text-sm font-medium rounded-xl hover:bg-gray-50 transition-colors">
                 ยกเลิก
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="flex-1 py-2.5 bg-pink-600 hover:bg-pink-700 disabled:bg-pink-300 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
+                className="flex-1 py-2.5 bg-pink-600 hover:bg-pink-700 disabled:bg-pink-300 text-white text-sm font-semibold rounded-xl transition-colors flex items-center justify-center space-x-2"
               >
                 {loading && (
                   <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">

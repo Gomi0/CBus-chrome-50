@@ -51,7 +51,7 @@ export default function AccountSettings({ isOpen, onClose }) {
         <div className="mb-5">
           <p className="font-medium text-gray-800 mb-0.5">รูปโปรไฟล์</p>
           <p className="text-xs text-gray-400 mb-4">รองรับเฉพาะไฟล์ PNG</p>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center space-x-4">
             <div className="w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center border border-gray-200 flex-shrink-0">
               {user?.avatar
                 ? <img src={user.avatar} alt="profile" className="w-full h-full object-cover" />
@@ -60,7 +60,7 @@ export default function AccountSettings({ isOpen, onClose }) {
             </div>
             <button
               onClick={() => fileRef.current?.click()}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-white text-sm font-medium"
+              className="flex items-center space-x-2 px-5 py-2.5 rounded-lg text-white text-sm font-medium"
               style={{ backgroundColor: '#E91E8C' }}
             >
               <Upload size={14} /> อัพโหลด
@@ -74,7 +74,7 @@ export default function AccountSettings({ isOpen, onClose }) {
         {/* First name */}
         <div className="mb-4">
           <label className="block text-sm text-gray-700 mb-1.5">ชื่อ</label>
-          <div className="flex gap-2">
+          <div className="flex space-x-2">
             <input
               value={form.firstName}
               onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))}

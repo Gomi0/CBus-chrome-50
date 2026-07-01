@@ -68,18 +68,18 @@ export default function Settings() {
                   </td>
                   <td className="px-6 py-3.5">
                     {editId === s.id ? (
-                      <div className="flex items-center gap-2">
-                        <button onClick={() => saveEdit(s.id)} className="flex items-center gap-1 text-green-600 hover:text-green-800 text-xs font-medium">
+                      <div className="flex items-center space-x-2">
+                        <button onClick={() => saveEdit(s.id)} className="flex items-center space-x-1 text-green-600 hover:text-green-800 text-xs font-medium">
                           <Check size={13} /> Save
                         </button>
-                        <button onClick={cancelEdit} className="flex items-center gap-1 text-gray-400 hover:text-gray-600 text-xs font-medium">
+                        <button onClick={cancelEdit} className="flex items-center space-x-1 text-gray-400 hover:text-gray-600 text-xs font-medium">
                           <X size={13} /> Cancel
                         </button>
                       </div>
                     ) : (
                       <button
                         onClick={() => startEdit(s)}
-                        className="flex items-center gap-1.5 text-xs font-medium transition"
+                        className="flex items-center space-x-1.5 text-xs font-medium transition"
                         style={{ color: '#E91E8C' }}
                       >
                         <Pencil size={13} />

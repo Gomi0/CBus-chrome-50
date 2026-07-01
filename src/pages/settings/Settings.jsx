@@ -94,7 +94,7 @@ export default function Settings() {
                 </select>
               </div>
             </div>
-            <div className="flex gap-3 mt-5">
+            <div className="flex space-x-3 mt-5">
               <button onClick={() => setEditId(null)} className="flex-1 py-2 border border-gray-200 text-sm text-gray-600 rounded-xl hover:bg-gray-50">ยกเลิก</button>
               <button onClick={saveEdit} className="flex-1 py-2 bg-pink-600 text-white text-sm font-medium rounded-xl hover:bg-pink-700">บันทึก</button>
             </div>
@@ -109,7 +109,7 @@ export default function Settings() {
         </div>
         <button
           onClick={() => navigate('/settings/account')}
-          className="flex items-center gap-2 px-4 py-2 border border-gray-200 text-gray-600 text-sm rounded-xl hover:bg-gray-50 transition-colors"
+          className="flex items-center space-x-2 px-4 py-2 border border-gray-200 text-gray-600 text-sm rounded-xl hover:bg-gray-50 transition-colors"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />

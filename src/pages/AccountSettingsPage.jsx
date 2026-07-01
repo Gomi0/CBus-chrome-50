@@ -81,11 +81,11 @@ export default function AccountSettingsPage() {
               <input type="tel" value={form.phone} onChange={set('phone')} placeholder="e.g. 0812345678" className={inputCls} />
             </div>
 
-            <div className="pt-4 flex gap-3">
+            <div className="pt-4 flex space-x-3">
               <button
                 type="submit"
                 disabled={saving}
-                className="flex items-center gap-2 px-6 py-2.5 rounded-full text-white font-semibold text-sm transition disabled:opacity-60"
+                className="flex items-center space-x-2 px-6 py-2.5 rounded-full text-white font-semibold text-sm transition disabled:opacity-60"
                 style={{ backgroundColor: '#E91E8C' }}
               >
                 <Save size={15} />
@@ -93,7 +93,7 @@ export default function AccountSettingsPage() {
               </button>
               <button
                 type="button"
-                className="flex items-center gap-2 px-6 py-2.5 rounded-full border font-semibold text-sm transition hover:bg-gray-50"
+                className="flex items-center space-x-2 px-6 py-2.5 rounded-full border font-semibold text-sm transition hover:bg-gray-50"
                 style={{ borderColor: '#E91E8C', color: '#E91E8C' }}
               >
                 <KeyRound size={15} />

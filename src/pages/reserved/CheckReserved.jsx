@@ -59,7 +59,7 @@ export default function CheckReserved() {
             </div>
             <h3 className="text-center font-bold text-gray-800 mb-1">ยืนยันการลบ</h3>
             <p className="text-center text-sm text-gray-400 mb-5">คุณต้องการลบการจองนี้ใช่ไหม?</p>
-            <div className="flex gap-3">
+            <div className="flex space-x-3">
               <button onClick={() => setDeleteId(null)} className="flex-1 py-2 rounded-xl border border-gray-200 text-sm text-gray-600 hover:bg-gray-50 transition-colors">ยกเลิก</button>
               <button onClick={handleDelete} className="flex-1 py-2 rounded-xl bg-red-500 text-white text-sm font-medium hover:bg-red-600 transition-colors">ลบ</button>
             </div>
@@ -74,7 +74,7 @@ export default function CheckReserved() {
         </div>
         <button
           onClick={() => navigate('/booking')}
-          className="flex items-center gap-2 px-4 py-2 bg-pink-600 text-white text-sm font-medium rounded-xl hover:bg-pink-700 transition-colors"
+          className="flex items-center space-x-2 px-4 py-2 bg-pink-600 text-white text-sm font-medium rounded-xl hover:bg-pink-700 transition-colors"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />

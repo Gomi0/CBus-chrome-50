@@ -353,7 +353,7 @@ export default function BuildingControl() {
         {/* ── Floor rail ── */}
         <aside className="w-16 bg-white border-r border-gray-100 flex flex-col items-center py-4 overflow-y-auto shrink-0">
           <span className="text-[10px] font-semibold text-gray-400 tracking-widest uppercase mb-3">ชั้น</span>
-          <div className="flex flex-col gap-1 items-center">
+          <div className="flex flex-col space-y-1 items-center">
             {FLOOR_LIST.map((n, idx) => {
               const hasDivider = idx > 0 && n - FLOOR_LIST[idx - 1] > 1
               const active    = n === currentFloor
@@ -388,7 +388,7 @@ export default function BuildingControl() {
         <main className="flex-1 overflow-y-auto px-7 py-6 min-w-0">
 
           {/* Header */}
-          <div className="flex items-end justify-between gap-4 mb-5">
+          <div className="flex items-end justify-between space-x-4 mb-5">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">ชั้น {currentFloor}</h1>
               <p className="text-sm text-gray-400 mt-0.5">
@@ -397,7 +397,7 @@ export default function BuildingControl() {
             </div>
 
             {/* Stats chips */}
-            <div className="flex gap-2.5">
+            <div className="flex space-x-2.5">
               {[
                 {
                   label:  'ไฟเปิดอยู่',
@@ -418,7 +418,7 @@ export default function BuildingControl() {
                   iconBg: 'bg-pink-50',
                 },
               ].map(s => (
-                <div key={s.label} className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white shadow-sm min-w-[128px]">
+                <div key={s.label} className="flex items-center space-x-2.5 px-3.5 py-2.5 rounded-xl border border-gray-200 bg-white shadow-sm min-w-[128px]">
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm ${s.iconBg}`}>
                     {s.icon}
                   </div>
@@ -444,7 +444,7 @@ export default function BuildingControl() {
             }} />
 
             {/* Top meta bar */}
-            <div className="absolute top-3 left-4 z-10 flex items-center gap-2">
+            <div className="absolute top-3 left-4 z-10 flex items-center space-x-2">
               {[`แผนผังชั้น ${currentFloor}`, floorData?.code || '—'].map((txt, i) => (
                 <span key={i} style={{
                   fontSize: 11, letterSpacing: 0.6, textTransform: 'uppercase',
@@ -457,7 +457,7 @@ export default function BuildingControl() {
             </div>
 
             {/* Tool icons */}
-            <div className="absolute top-3 right-4 z-10 flex gap-1.5">
+            <div className="absolute top-3 right-4 z-10 flex space-x-1.5">
               <div
                 title="จุดพิเศษ"
                 onClick={() => setShowOverlay(v => !v)}
@@ -527,7 +527,7 @@ export default function BuildingControl() {
           </section>
 
           {/* Bulk controls */}
-          <div className="flex gap-2 mb-4">
+          <div className="flex space-x-2 mb-4">
             {[
               { label: 'เปิดไฟทั้งหมด',  icon: <img src={lightbulbOn}  className="w-4 h-4" />, action: allLights },
               { label: 'เปิดแอร์ทั้งหมด', icon: <img src={snowflakeOn} className="w-4 h-4" />, action: allAC     },
@@ -535,7 +535,7 @@ export default function BuildingControl() {
               <button
                 key={b.label}
                 onClick={b.action}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors shadow-sm"
+                className="flex items-center space-x-2 px-4 py-2 rounded-xl border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors shadow-sm"
               >
                 {b.icon}
                 {b.label}
@@ -543,7 +543,7 @@ export default function BuildingControl() {
             ))}
             <button
               onClick={allOff}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors shadow-sm ml-auto"
+              className="flex items-center space-x-2 px-4 py-2 rounded-xl border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors shadow-sm ml-auto"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.8" strokeLinecap="round">
                 <circle cx="12" cy="12" r="9"/><path d="M12 7v5"/>

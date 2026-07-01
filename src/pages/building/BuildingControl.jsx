@@ -67,7 +67,7 @@ export default function BuildingControl() {
         </div>
         <button
           onClick={() => navigate('/building/detail')}
-          className="flex items-center gap-2 px-4 py-2 bg-pink-600 text-white text-sm font-medium rounded-xl hover:bg-pink-700 transition-colors"
+          className="flex items-center space-x-2 px-4 py-2 bg-pink-600 text-white text-sm font-medium rounded-xl hover:bg-pink-700 transition-colors"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8.5A1.5 1.5 0 014.5 7h8A1.5 1.5 0 0114 8.5v7A1.5 1.5 0 0112.5 17h-8A1.5 1.5 0 013 15.5v-7z" />
@@ -77,7 +77,7 @@ export default function BuildingControl() {
       </div>
 
       {/* Floor selector */}
-      <div className="flex gap-2 mb-5">
+      <div className="flex space-x-2 mb-5">
         {FLOORS.map(f => (
           <button
             key={f}
@@ -107,14 +107,14 @@ export default function BuildingControl() {
       </div>
 
       {/* Bulk controls */}
-      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 mb-4 flex items-center gap-4 flex-wrap">
+      <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 mb-4 flex items-center space-x-4 flex-wrap">
         <span className="text-sm font-medium text-gray-700">ควบคุมทั้งชั้น {floor}:</span>
-        <div className="flex gap-2">
-          <button onClick={() => toggleAll('ac', !allAcOn)} className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${allAcOn ? 'bg-cyan-50 border-cyan-200 text-cyan-700 hover:bg-cyan-100' : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100'}`}>
+        <div className="flex space-x-2">
+          <button onClick={() => toggleAll('ac', !allAcOn)} className={`flex items-center space-x-2 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${allAcOn ? 'bg-cyan-50 border-cyan-200 text-cyan-700 hover:bg-cyan-100' : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100'}`}>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2" /></svg>
             แอร์ {allAcOn ? 'ปิดทั้งหมด' : 'เปิดทั้งหมด'}
           </button>
-          <button onClick={() => toggleAll('lights', !allLightsOn)} className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${allLightsOn ? 'bg-yellow-50 border-yellow-200 text-yellow-700 hover:bg-yellow-100' : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100'}`}>
+          <button onClick={() => toggleAll('lights', !allLightsOn)} className={`flex items-center space-x-2 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${allLightsOn ? 'bg-yellow-50 border-yellow-200 text-yellow-700 hover:bg-yellow-100' : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100'}`}>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m1.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
             ไฟ {allLightsOn ? 'ปิดทั้งหมด' : 'เปิดทั้งหมด'}
           </button>
@@ -135,10 +135,10 @@ export default function BuildingControl() {
               <div className={`w-2.5 h-2.5 rounded-full mt-1 ${room.occupancy > 0 ? 'bg-green-400' : 'bg-gray-300'}`} />
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex space-x-3">
               <button
                 onClick={() => toggle(room.id, 'ac')}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-medium border transition-colors ${
+                className={`flex-1 flex items-center justify-center space-x-1.5 py-2 rounded-xl text-xs font-medium border transition-colors ${
                   room.ac ? 'bg-cyan-50 border-cyan-300 text-cyan-700' : 'bg-gray-50 border-gray-200 text-gray-500 hover:border-cyan-200'
                 }`}
               >
@@ -147,7 +147,7 @@ export default function BuildingControl() {
               </button>
               <button
                 onClick={() => toggle(room.id, 'lights')}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-medium border transition-colors ${
+                className={`flex-1 flex items-center justify-center space-x-1.5 py-2 rounded-xl text-xs font-medium border transition-colors ${
                   room.lights ? 'bg-yellow-50 border-yellow-300 text-yellow-700' : 'bg-gray-50 border-gray-200 text-gray-500 hover:border-yellow-200'
                 }`}
               >

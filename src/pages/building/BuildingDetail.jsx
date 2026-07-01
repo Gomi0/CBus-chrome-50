@@ -36,7 +36,7 @@ export default function BuildingDetail() {
     <div>
       {toast && <Toast {...toast} onClose={() => setToast(null)} />}
 
-      <div className="flex items-center gap-3 mb-6">
+      <div className="flex items-center space-x-3 mb-6">
         <button onClick={() => navigate(-1)} className="p-2 rounded-xl hover:bg-gray-100 text-gray-500 transition-colors">
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -67,7 +67,7 @@ export default function BuildingDetail() {
                   <p className="text-sm font-medium text-gray-800">{cam.name}</p>
                   <p className="text-xs text-gray-400 mt-0.5">ชั้น {cam.floor}</p>
                 </div>
-                <span className={`flex items-center gap-1 text-xs font-medium ${
+                <span className={`flex items-center space-x-1 text-xs font-medium ${
                   cam.status === 'online' ? 'text-green-600' : 'text-red-500'
                 }`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${cam.status === 'online' ? 'bg-green-500' : 'bg-red-500'}`} />
@@ -99,7 +99,7 @@ export default function BuildingDetail() {
                     <p className="text-white font-medium text-sm">{selected.name}</p>
                     <p className="text-white/50 text-xs mt-0.5">Live Feed Simulation</p>
                   </div>
-                  <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-black/40 rounded-full px-2.5 py-1">
+                  <div className="absolute top-3 left-3 flex items-center space-x-1.5 bg-black/40 rounded-full px-2.5 py-1">
                     <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse" />
                     <span className="text-white text-xs font-medium">LIVE</span>
                   </div>
@@ -125,7 +125,7 @@ export default function BuildingDetail() {
               <button
                 onClick={handleRefresh}
                 disabled={loading || selected.status === 'offline'}
-                className="flex items-center gap-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 text-gray-700 text-xs font-medium rounded-xl transition-colors"
+                className="flex items-center space-x-2 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 disabled:opacity-50 text-gray-700 text-xs font-medium rounded-xl transition-colors"
               >
                 <svg className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />

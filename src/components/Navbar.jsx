@@ -18,14 +18,14 @@ export default function Navbar() {
       </div>
 
       {/* Nav links */}
-      <div className="flex-1 flex items-center justify-center gap-8">
+      <div className="flex-1 flex items-center justify-center space-x-8">
         {navItems.map((item, idx) => (
           <NavLink
             key={`${item.to}-${idx}`}
             to={item.to}
             end={item.end}
             className={({ isActive }) =>
-              `flex items-center gap-1.5 text-sm font-medium pb-0.5 border-b-2 transition-colors ${
+              `flex items-center space-x-1.5 text-sm font-medium pb-0.5 border-b-2 transition-colors ${
                 isActive ? 'border-[#E91E8C] text-[#E91E8C]' : 'border-transparent text-gray-500 hover:text-gray-700'
               }`
             }
@@ -38,7 +38,7 @@ export default function Navbar() {
 
       {/* Right: Language */}
       <div className="flex items-center">
-        <button className="flex items-center gap-1.5 border border-gray-200 rounded-md px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50">
+        <button className="flex items-center space-x-1.5 border border-gray-200 rounded-md px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50">
           <Globe size={14} />
           ภาษาไทย
         </button>

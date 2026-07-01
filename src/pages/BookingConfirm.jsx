@@ -50,15 +50,15 @@ export default function BookingConfirm() {
               <div className="bg-gray-50 rounded-xl border border-gray-200 p-5 space-y-3 mb-6">
                 <h3 className="font-semibold text-gray-800 mb-2">Booking Summary</h3>
 
-                <div className="flex items-center gap-3 text-sm text-gray-600">
+                <div className="flex items-center space-x-3 text-sm text-gray-600">
                   <MapPin size={15} style={{ color: '#E91E8C' }} />
                   <span>Floor {booking.floor} — Room {booking.room}</span>
                 </div>
-                <div className="flex items-center gap-3 text-sm text-gray-600">
+                <div className="flex items-center space-x-3 text-sm text-gray-600">
                   <Calendar size={15} style={{ color: '#E91E8C' }} />
                   <span>{booking.date}</span>
                 </div>
-                <div className="flex items-center gap-3 text-sm text-gray-600">
+                <div className="flex items-center space-x-3 text-sm text-gray-600">
                   <Clock size={15} style={{ color: '#E91E8C' }} />
                   <span>{booking.time}</span>
                 </div>
@@ -74,7 +74,7 @@ export default function BookingConfirm() {
                 </div>
               </div>
 
-              <div className="flex gap-3">
+              <div className="flex space-x-3">
                 <button
                   onClick={() => navigate('/booking')}
                   className="flex-1 py-2.5 rounded-full border border-gray-300 text-gray-700 font-semibold text-sm hover:bg-gray-50 transition"

@@ -59,7 +59,7 @@ export default function Layout({ children }) {
       {/* Sidebar */}
       <aside className={`${sidebarOpen ? 'w-56' : 'w-16'} bg-white border-r border-gray-200 flex flex-col transition-all duration-200`}>
         {/* Logo */}
-        <div className="flex items-center gap-3 px-4 py-5 border-b border-gray-100">
+        <div className="flex items-center space-x-3 px-4 py-5 border-b border-gray-100">
           <img src={spuLogo} alt="SPU Logo" className={`object-contain flex-shrink-0 ${sidebarOpen ? 'h-10 w-auto' : 'h-8 w-8'}`} />
           {sidebarOpen && <span className="font-bold text-gray-800 text-sm">Building Control</span>}
         </div>
@@ -71,7 +71,7 @@ export default function Layout({ children }) {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 mx-2 rounded-xl text-sm font-medium transition-colors ${
+                `flex items-center space-x-3 px-4 py-3 mx-2 rounded-xl text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-pink-50 text-pink-600'
                     : 'text-gray-500 hover:bg-gray-50 hover:text-gray-800'
@@ -88,7 +88,7 @@ export default function Layout({ children }) {
         <div className="p-4 border-t border-gray-100">
           <button
             onClick={handleLogout}
-            className="flex items-center gap-3 w-full px-3 py-2 rounded-xl text-sm text-gray-500 hover:bg-red-50 hover:text-red-600 transition-colors"
+            className="flex items-center space-x-3 w-full px-3 py-2 rounded-xl text-sm text-gray-500 hover:bg-red-50 hover:text-red-600 transition-colors"
           >
             <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -110,7 +110,7 @@ export default function Layout({ children }) {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center space-x-3">
             <div className="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center">
               <span className="text-pink-600 font-bold text-xs">{user?.name?.[0] ?? 'A'}</span>
             </div>

@@ -48,7 +48,7 @@ export default function Booking() {
                   </div>
                 )}
               </div>
-              <div className="flex flex-wrap gap-1.5 mt-2">
+              <div className="flex flex-wrap space-x-1.5 mt-2">
                 {room.features.map(f => (
                   <span key={f} className="px-2 py-0.5 bg-gray-100 text-gray-500 text-xs rounded-full">{f}</span>
                 ))}

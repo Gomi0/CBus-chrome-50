@@ -13,11 +13,11 @@ const icons = { success: '✓', error: '✕', info: 'ℹ', warning: '⚠' }
 export default function Toast() {
   const { toasts, remove } = useToast()
   return (
-    <div className="fixed top-4 right-4 z-[9999] flex flex-col gap-2 pointer-events-none">
+    <div className="fixed top-4 right-4 z-[9999] flex flex-col space-y-2 pointer-events-none">
       {toasts.map(t => (
         <div
           key={t.id}
-          className={`${styles[t.type]} text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 min-w-64 max-w-sm pointer-events-auto`}
+          className={`${styles[t.type]} text-white px-4 py-3 rounded-xl shadow-xl flex items-center space-x-3 min-w-64 max-w-sm pointer-events-auto`}
         >
           <span className="w-5 h-5 rounded-full bg-white/25 flex items-center justify-center text-xs font-bold flex-shrink-0">
             {icons[t.type]}
