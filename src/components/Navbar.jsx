@@ -31,7 +31,7 @@ export default function Navbar() {
             }
           >
             <item.icon size={16} />
-            {item.label}
+            <span>{item.label}</span>
           </NavLink>
         ))}
       </div>
@@ -40,7 +40,7 @@ export default function Navbar() {
       <div className="flex items-center">
         <button className="flex items-center space-x-1.5 border border-gray-200 rounded-md px-3 py-1.5 text-sm text-gray-600 hover:bg-gray-50">
           <Globe size={14} />
-          ภาษาไทย
+          <span>ภาษาไทย</span>
         </button>
       </div>
     </nav>

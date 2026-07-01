@@ -2,6 +2,11 @@
 <html lang="en">
   <head>
     <script>
+      // globalThis itself requires Chrome 71+; alias it to window first so the
+      // WeakRef/FinalizationRegistry polyfill below doesn't throw on Chrome 50.
+      if (typeof globalThis === 'undefined') {
+        window.globalThis = window;
+      }
       // Polyfill WeakRef / FinalizationRegistry for Chrome < 84 (required by React 19)
       if (typeof WeakRef === 'undefined') {
         globalThis.WeakRef = function WeakRef(t) { this._t = t; };

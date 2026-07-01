@@ -650,7 +650,7 @@ export default function ImportExcel() {
                       className="flex items-center space-x-2 px-7 py-3 rounded-full text-white text-sm font-semibold hover:opacity-90 transition-opacity"
                       style={{ backgroundColor: '#9B1B5A' }}
                     >
-                      <FolderOpen size={16} />เลือกไฟล์
+                      <FolderOpen size={16} /><span>เลือกไฟล์</span>
                     </button>
                   </>
                 <input ref={fileRef} type="file" accept=".xlsx,.xls,.csv" className="hidden" onChange={e => handleFile(e.target.files[0])} />
@@ -668,7 +668,7 @@ export default function ImportExcel() {
                 style={{ color: '#E91E8C', borderColor: '#E91E8C', backgroundColor: '#fdf2f8' }}
               >
                 <AlertCircle size={13} />
-                {conflictCount} ความขัดแย้งที่พบ
+                <span>{conflictCount} ความขัดแย้งที่พบ</span>
                 <span className="text-[10px] opacity-60">กดเพื่อดู</span>
               </button>
             )}
@@ -687,7 +687,7 @@ export default function ImportExcel() {
             style={{ backgroundColor: '#E91E8C' }}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            เพิ่มคาบเรียน
+            <span>เพิ่มคาบเรียน</span>
           </button>
         </div>
 
@@ -1009,7 +1009,7 @@ export default function ImportExcel() {
             className="flex items-center space-x-2 px-8 py-3 rounded-full text-white text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-60 disabled:cursor-not-allowed"
             style={{ backgroundColor: '#9B1B5A' }}
           >
-            <CheckCircle size={16} />{submitting ? 'กำลังส่ง...' : 'สร้างตารางเรียน'}
+            <CheckCircle size={16} /><span>{submitting ? 'กำลังส่ง...' : 'สร้างตารางเรียน'}</span>
           </button>
         </div>
       </main>

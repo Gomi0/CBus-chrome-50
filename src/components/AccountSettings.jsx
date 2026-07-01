@@ -63,7 +63,7 @@ export default function AccountSettings({ isOpen, onClose }) {
               className="flex items-center space-x-2 px-5 py-2.5 rounded-lg text-white text-sm font-medium"
               style={{ backgroundColor: '#E91E8C' }}
             >
-              <Upload size={14} /> อัพโหลด
+              <Upload size={14} /> <span>อัพโหลด</span>
             </button>
             <input ref={fileRef} type="file" accept="image/png" className="hidden" onChange={handleAvatar} />
           </div>

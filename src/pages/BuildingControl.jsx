@@ -246,19 +246,19 @@ function GroupBox({ room, selected, onClick, onToggle }) {
       <div style={{
         position: 'absolute', left: '50%', top: '50%',
         transform: 'translate(-50%,-50%)',
-        display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5,
+        display: 'flex', flexDirection: 'column', alignItems: 'center',
       }}>
         <span style={{
           fontFamily: 'monospace', fontSize: 24, fontWeight: 800,
           color, letterSpacing: 1, whiteSpace: 'nowrap',
           background: 'rgba(0,0,0,0.55)', padding: '2px 10px', borderRadius: 4,
-          pointerEvents: 'none',
+          pointerEvents: 'none', marginBottom: 5,
         }}>{label}</span>
-        <div style={{ display: 'flex', gap: 12 }}>
+        <div style={{ display: 'flex' }}>
           <img
             src={room.light ? lightbulbOn : lightbulbOff}
             onClick={function(e) { e.stopPropagation(); onToggle('light') }}
-            style={{ width: 40, height: 40, cursor: 'pointer', filter: room.light ? 'none' : 'brightness(0)', transition: 'filter .15s' }}
+            style={{ width: 40, height: 40, cursor: 'pointer', filter: room.light ? 'none' : 'brightness(0)', transition: 'filter .15s', marginRight: 12 }}
           />
           <img
             src={room.ac ? snowflakeOn : snowflakeOff}
@@ -270,12 +270,12 @@ function GroupBox({ room, selected, onClick, onToggle }) {
 
       <span style={{
         position: 'absolute', bottom: -9, left: 10,
-        display: 'flex', alignItems: 'center', gap: 5,
+        display: 'flex', alignItems: 'center',
         background: '#111', padding: '1px 6px', borderRadius: 3,
         fontSize: 9, fontFamily: 'monospace', letterSpacing: 1,
         color, opacity: st === 'off' ? 0.4 : 1,
       }}>
-        <span style={{ width: 6, height: 6, borderRadius: '50%', background: color, display: 'inline-block' }} />
+        <span style={{ width: 6, height: 6, borderRadius: '50%', background: color, display: 'inline-block', marginRight: 5 }} />
         {liveText}
       </span>
     </div>
@@ -538,7 +538,7 @@ export default function BuildingControl() {
                 className="flex items-center space-x-2 px-4 py-2 rounded-xl border border-gray-200 bg-white text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors shadow-sm"
               >
                 {b.icon}
-                {b.label}
+                <span>{b.label}</span>
               </button>
             ))}
             <button
@@ -548,7 +548,7 @@ export default function BuildingControl() {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="1.8" strokeLinecap="round">
                 <circle cx="12" cy="12" r="9"/><path d="M12 7v5"/>
               </svg>
-              ปิดทั้งหมด
+              <span>ปิดทั้งหมด</span>
             </button>
           </div>
 

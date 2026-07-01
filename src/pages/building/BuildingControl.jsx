@@ -72,7 +72,7 @@ export default function BuildingControl() {
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8.5A1.5 1.5 0 014.5 7h8A1.5 1.5 0 0114 8.5v7A1.5 1.5 0 0112.5 17h-8A1.5 1.5 0 013 15.5v-7z" />
           </svg>
-          CCTV View
+          <span>CCTV View</span>
         </button>
       </div>
 
@@ -112,11 +112,11 @@ export default function BuildingControl() {
         <div className="flex space-x-2">
           <button onClick={() => toggleAll('ac', !allAcOn)} className={`flex items-center space-x-2 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${allAcOn ? 'bg-cyan-50 border-cyan-200 text-cyan-700 hover:bg-cyan-100' : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100'}`}>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2" /></svg>
-            แอร์ {allAcOn ? 'ปิดทั้งหมด' : 'เปิดทั้งหมด'}
+            <span>แอร์ {allAcOn ? 'ปิดทั้งหมด' : 'เปิดทั้งหมด'}</span>
           </button>
           <button onClick={() => toggleAll('lights', !allLightsOn)} className={`flex items-center space-x-2 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${allLightsOn ? 'bg-yellow-50 border-yellow-200 text-yellow-700 hover:bg-yellow-100' : 'bg-gray-50 border-gray-200 text-gray-600 hover:bg-gray-100'}`}>
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m1.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-            ไฟ {allLightsOn ? 'ปิดทั้งหมด' : 'เปิดทั้งหมด'}
+            <span>ไฟ {allLightsOn ? 'ปิดทั้งหมด' : 'เปิดทั้งหมด'}</span>
           </button>
         </div>
       </div>
@@ -143,7 +143,7 @@ export default function BuildingControl() {
                 }`}
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2h-2" /></svg>
-                AC {room.ac ? 'ON' : 'OFF'}
+                <span>AC {room.ac ? 'ON' : 'OFF'}</span>
               </button>
               <button
                 onClick={() => toggle(room.id, 'lights')}
@@ -152,7 +152,7 @@ export default function BuildingControl() {
                 }`}
               >
                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m1.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-                Light {room.lights ? 'ON' : 'OFF'}
+                <span>Light {room.lights ? 'ON' : 'OFF'}</span>
               </button>
             </div>
           </div>

@@ -89,7 +89,7 @@ export default function AccountSettingsPage() {
                 style={{ backgroundColor: '#E91E8C' }}
               >
                 <Save size={15} />
-                {saving ? 'Saving...' : 'Save Changes'}
+                <span>{saving ? 'Saving...' : 'Save Changes'}</span>
               </button>
               <button
                 type="button"
@@ -97,7 +97,7 @@ export default function AccountSettingsPage() {
                 style={{ borderColor: '#E91E8C', color: '#E91E8C' }}
               >
                 <KeyRound size={15} />
-                Change Password
+                <span>Change Password</span>
               </button>
             </div>
           </form>

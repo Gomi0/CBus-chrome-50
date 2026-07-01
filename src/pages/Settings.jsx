@@ -70,10 +70,10 @@ export default function Settings() {
                     {editId === s.id ? (
                       <div className="flex items-center space-x-2">
                         <button onClick={() => saveEdit(s.id)} className="flex items-center space-x-1 text-green-600 hover:text-green-800 text-xs font-medium">
-                          <Check size={13} /> Save
+                          <Check size={13} /> <span>Save</span>
                         </button>
                         <button onClick={cancelEdit} className="flex items-center space-x-1 text-gray-400 hover:text-gray-600 text-xs font-medium">
-                          <X size={13} /> Cancel
+                          <X size={13} /> <span>Cancel</span>
                         </button>
                       </div>
                     ) : (
@@ -83,7 +83,7 @@ export default function Settings() {
                         style={{ color: '#E91E8C' }}
                       >
                         <Pencil size={13} />
-                        Edit
+                        <span>Edit</span>
                       </button>
                     )}
                   </td>
