@@ -11,6 +11,14 @@ export default defineConfig({
       renderLegacyChunks: true,
     }),
   ],
+  server: {
+    port: 5173,
+    strictPort: true,
+  },
+  preview: {
+    port: 5173,
+    strictPort: true,
+  },
   build: {
     minify: 'terser',
     outDir: 'dist',

@@ -1,9 +1,10 @@
 
 import { useState, useRef, useMemo, useEffect } from 'react'
 import * as XLSX from 'xlsx'
-import { CloudUpload, FolderOpen, CheckCircle, AlertCircle, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Clock, FileSpreadsheet } from 'lucide-react'
+import { CloudUpload, FolderOpen, CheckCircle, AlertCircle, ChevronDown, ChevronUp, ChevronLeft, ChevronRight, Clock, FileSpreadsheet, History, Trash2, Pencil, X } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import { useToast } from '../context/ToastContext'
+import csvIcon from '../assets/csv-icon.png'
 
 /* ─── Constants ─── */
 const ALL_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
@@ -289,6 +290,12 @@ function rawFromForm(form, existingId) {
 const EMPTY_FORM = { raw: '', day: 'Mon', start: '0900', end: '1100', course: '' }
 const MERGE_GAP_MIN = 30
 
+/* ─── Conversion history (localStorage) ─────────────────────── */
+const HISTORY_KEY = 'cbus_import_history'
+const loadHistory = () => {
+  try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]') } catch { return [] }
+}
+
 function buildRoomSessions(classes) {
   const sorted = [...classes].sort((a, b) => a.startH - b.startH)
   const sessions = []
@@ -431,6 +438,13 @@ export default function ImportExcel() {
   const [showConflictPanel, setShowConflictPanel] = useState(false)
   // { x, y, cls } — cls is the class with conflict info
 
+  const [history,     setHistory]     = useState(loadHistory)
+  const [showHistory, setShowHistory] = useState(false)
+
+  useEffect(() => {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history))
+  }, [history])
+
   const ALL_CLASSES = useMemo(() => detectConflicts(buildClasses(rawData)), [rawData])
   const tokenInfo   = useMemo(() => computeTokenSchedule(ALL_CLASSES), [ALL_CLASSES])
 
@@ -455,7 +469,7 @@ export default function ImportExcel() {
 
 
   const clearTable = () => {
-    setRawData(null)
+    setRawData([])
     setIsModified(false)
     setImportStatus(null)
     setImportError('')
@@ -465,6 +479,11 @@ export default function ImportExcel() {
     setActiveRoom(null)
     setShowConflictPanel(false)
     if (fileRef.current) fileRef.current.value = ''
+  }
+
+  const handleCancelDraft = () => {
+    clearTable()
+    toast.info('ยกเลิกแบบร่างแล้ว')
   }
 
   const openAdd = () => { setForm(EMPTY_FORM); setModal('add') }
@@ -485,6 +504,24 @@ export default function ImportExcel() {
     setRawData(prev => isEdit ? prev.filter(r => r.id !== modal.id).concat(newRaw) : [...prev, newRaw])
     setIsModified(true)
     setModal(null)
+  }
+
+  const handleDeleteHistory = (id) => {
+    setHistory(prev => prev.filter(h => h.id !== id))
+    toast.info('ลบไฟล์ออกจากประวัติแล้ว')
+  }
+
+  const handleEditHistory = (entry) => {
+    setRawData(entry.rawData)
+    setFileName(entry.fileName)
+    setImportStatus('ok')
+    setImportError('')
+    setIsModified(false)
+    setActiveDays(ALL_DAYS)
+    setActiveFloor(null)
+    setActiveRoom(null)
+    setSelectedIds(new Set())
+    setShowHistory(false)
   }
 
   const handleCardMouseDown = (e, id) => {
@@ -568,6 +605,7 @@ export default function ImportExcel() {
         setActiveFloor(null)
         setActiveRoom(null)
         setSelectedIds(new Set())
+        setHistory(prev => [{ id: Date.now().toString(), fileName: file.name, savedAt: Date.now(), rawData: rawItems }, ...prev])
       } catch (err) {
         setImportStatus('error')
         setImportError(err.message)
@@ -582,14 +620,15 @@ export default function ImportExcel() {
     setSubmitting(true)
     try {
       const payload = buildSchedulePayload(ALL_CLASSES, MERGE_GAP_MIN, minutesBefore)
-      await fetch('/api/schedule', {
+      const res = await fetch('/api/schedule', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       })
+      if (!res.ok) throw new Error(`สร้างตารางเรียนไม่สำเร็จ (${res.status})`)
       toast.success('สร้างตารางเรียนสำเร็จ')
-    } catch {
-      toast.error('ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง')
+    } catch (err) {
+      toast.error(err.message || 'ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง')
     } finally {
       setSubmitting(false)
     }
@@ -604,8 +643,19 @@ export default function ImportExcel() {
       <main className="flex-1 w-full px-14 xl:px-26 2xl:px-48 py-10">
 
         {/* ── Page header ── */}
-        <h1 className="text-4xl font-bold text-gray-900 mb-1">นำเข้าตารางเรียน</h1>
-        <p className="text-gray-400 text-sm mb-8">อัพโหลดและตรวจสอบตารางเรียนสำหรับภาคการศึกษาที่กำลังจะมาถึง</p>
+        <div className="flex items-start justify-between mb-8">
+          <div>
+            <h1 className="text-4xl font-bold text-gray-900 mb-1">นำเข้าตารางเรียน</h1>
+            <p className="text-gray-400 text-sm">อัพโหลดและตรวจสอบตารางเรียนสำหรับภาคการศึกษาที่กำลังจะมาถึง</p>
+          </div>
+          <button
+            onClick={() => setShowHistory(true)}
+            className="flex items-center space-x-2 px-4 py-2.5 rounded-full border border-gray-200 text-sm text-gray-600 bg-white hover:bg-gray-50 hover:border-gray-300 transition-colors shrink-0"
+          >
+            <History size={16} />
+            <span>ประวัติการแปลงไฟล์</span>
+          </button>
+        </div>
 
         {/* ── Semester + Drop zone ── */}
         <div className="mb-4">
@@ -1000,7 +1050,10 @@ export default function ImportExcel() {
 
         {/* ── Action buttons ── */}
         <div className="flex items-center justify-center space-x-4 mt-10 pb-4">
-          <button className="px-8 py-3 rounded-full border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
+          <button
+            onClick={handleCancelDraft}
+            className="px-8 py-3 rounded-full border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+          >
             ยกเลิกแบบร่าง
           </button>
           <button
@@ -1113,6 +1166,70 @@ export default function ImportExcel() {
                   </div>
                 ))
               })()}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* History (file conversion log) modal */}
+      {showHistory && (
+        <div
+          className="fixed inset-0 flex items-center justify-center p-4"
+          style={{ zIndex: 1000, backgroundColor: 'rgba(0,0,0,0.4)' }}
+          onClick={() => setShowHistory(false)}
+        >
+          <div
+            className="bg-white rounded-3xl shadow-2xl overflow-hidden w-full"
+            style={{ maxWidth: 400, maxHeight: '85vh', display: 'flex', flexDirection: 'column' }}
+            onClick={e => e.stopPropagation()}
+          >
+            {/* Header banner */}
+            <div className="relative shrink-0" style={{ height: 112, background: 'linear-gradient(135deg, #4ade80, #22c55e)' }}>
+              <button
+                onClick={() => setShowHistory(false)}
+                className="absolute top-3 right-3 w-8 h-8 flex items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors"
+              >
+                <X size={16} />
+              </button>
+              <div className="absolute -bottom-10 left-1/2 -translate-x-1/2">
+                <div className="w-24 h-24 rounded-full bg-white border-4 border-white flex items-center justify-center overflow-hidden">
+                  <img src={csvIcon} alt="CSV" className="w-20 h-20 object-contain" />
+                </div>
+              </div>
+            </div>
+
+            {/* Body */}
+            <div className="pt-14 px-6 pb-6 overflow-y-auto flex-1">
+              <h3 className="text-xl font-bold text-gray-900 text-center mb-1">ประวัติการแปลงไฟล์</h3>
+              <p className="text-sm text-gray-400 text-center mb-5">โปรดเลือกไฟล์ที่ต้องการแก้ไขหรือลบ</p>
+
+              {history.length === 0 ? (
+                <p className="text-sm text-gray-300 text-center py-10">ยังไม่มีประวัติการแปลงไฟล์</p>
+              ) : (
+                <div className="space-y-3">
+                  {history.map(h => (
+                    <div key={h.id} className="border border-gray-200 rounded-2xl px-4 pt-3 pb-3">
+                      <p className="text-base font-bold text-gray-800 text-center pb-3 mb-3 border-b border-dashed border-gray-200 truncate">
+                        {h.fileName}
+                      </p>
+                      <div className="flex items-center space-x-2.5">
+                        <button
+                          onClick={() => handleDeleteHistory(h.id)}
+                          className="flex-1 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-gray-400 hover:bg-red-500 hover:border-red-500 hover:text-white transition-colors"
+                        >
+                          <Trash2 size={16} />
+                        </button>
+                        <button
+                          onClick={() => handleEditHistory(h)}
+                          className="flex-1 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-gray-400 hover:bg-green-500 hover:border-green-500 hover:text-white transition-colors"
+                        >
+                          <Pencil size={16} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

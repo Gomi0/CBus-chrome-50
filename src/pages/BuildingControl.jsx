@@ -26,8 +26,6 @@ const FLOOR_DATA = {
     image: '/assets/floor5-plan-dark.png',
     aspect: '734 / 226',
     rooms: [
-      { id: 'MDB',   cap: 0,  x:  2.6,  y:  5.3,  w: 16.2,  h: 28.8,  light: true,  ac: true,  kind: 'MDB' },
-      { id: 'GEN',   cap: 0,  x: 18.8,  y:  5.3,  w:  4.4,  h: 28.8,  light: false, ac: false, kind: 'svc' },
       { id: '504',   cap: 48, x: 23.3,  y:  5.3,  w: 11.0,  h: 28.8,  light: true,  ac: false },
       { id: '505',   cap: 44, x: 34.3,  y:  5.3,  w: 10.1,  h: 28.8,  light: false, ac: true  },
       { id: '503',   cap: 60, x: 11.4,  y: 43.4,  w: 11.9,  h: 25.6,  light: true,  ac: true  },
@@ -86,11 +84,18 @@ const FLOOR_DATA = {
       { id: '905', cap: 48, x: 11.73, y:  6.49, w: 11.65, h: 32, light: false, ac: true  },
       { id: '906', cap: 48, x: 23.38, y:  6.49, w: 11.73, h: 32, light: true,  ac: false },
       { id: '907', cap: 48, x: 35.11, y:  6.49, w: 11.58, h: 32, light: true,  ac: true  },
+      // ปีกขวา — แถวบน (3 ห้องเรียน)
+      { id: '908', cap: 48, x: 67,    y:  6.49, w: 11,    h: 32, light: true,  ac: true  },
+      { id: '909', cap: 48, x: 78.60, y:  6.49, w: 11,    h: 32, light: false, ac: true  },
+      { id: '910', cap: 48, x: 89.50, y:  6.49, w: 6 ,    h: 32, light: true,  ac: false },
       // ปีกซ้าย — แถวล่าง (บันได + WC + 3 ห้อง)
-      { id: 'STR-W', cap: 0, kind: 'svc', x:  1.43, y: 48.70, w:  6.62, h: 29.22, light: false, ac: false },
       { id: 'WC-W',  cap: 0, kind: 'wc',  x:  8.05, y: 48.70, w:  3.00, h: 29.22, light: false, ac: false },
       { id: '901', cap: 60, x: 11.05, y: 48.70, w: 12.33, h: 29.22, light: true,  ac: true  },
       { id: '902', cap: 60, x: 23.38, y: 48.70, w: 11.73, h: 29.22, light: false, ac: true  },
+      // ปีกขวา — แถวล่าง (3 ห้องเรียน)
+      { id: '913', cap: 54, x: 65.90, y: 48.70, w: 12.10,    h: 29.22, light: false, ac: true  },
+      { id: '912', cap: 54, x: 78.40, y: 48.70, w: 11   ,    h: 29.22, light: true,  ac: true  },
+      { id: '911', cap: 54, x: 89.60, y: 48.70, w: 4,    h: 29.22, light: false, ac: false },
     ],
   },
   10: {
@@ -102,7 +107,6 @@ const FLOOR_DATA = {
       { id: '1005',  cap: 54, x: 11.78, y:  9.98, w: 11.65, h: 26.1,  light: true,  ac: false },
       { id: '1006',  cap: 54, x: 23.43, y:  9.98, w: 11.66, h: 26.1,  light: false, ac: true  },
       { id: '1007',  cap: 48, x: 35.09, y:  9.98, w: 11.27, h: 26.1,  light: true,  ac: true  },
-      { id: 'STR-S', cap: 0,  x:  1.58, y: 47.13, w:  6.59, h: 27.6,  light: false, ac: false, kind: 'svc' },
       { id: '1003',  cap: 72, x: 10.96, y: 47.13, w: 12.48, h: 27.6,  light: true,  ac: true  },
       { id: '1002',  cap: 72, x: 23.43, y: 47.13, w: 11.65, h: 27.6,  light: false, ac: true  },
       { id: '1001',  cap: 72, x: 35.08, y: 47.13, w: 11.53, h: 27.6,  light: true,  ac: true  },
@@ -165,11 +169,9 @@ const FLOOR_DATA = {
       // ปีกซ้าย — สตูดิโอใหญ่ + WC + บันได
       { id: '1401', cap: 80, x:  1.63, y:  8.08, w: 18, h: 82.31, light: true,  ac: true  },
       { id: 'WC-S',  cap: 0, kind: 'wc',  x: 24.51, y:  6, w: 10.40, h: 82.31, light: false, ac: false },
-      { id: 'STR-S', cap: 0, kind: 'svc', x: 34.92, y:  8.08, w:  3.05, h: 82.31, light: false, ac: false },
       // ปีกขวา — สตูดิโอ 2 ห้อง + บันได
       { id: '1402', cap: 72, x: 45.69, y:  8.08, w: 20.06, h: 82.31, light: true,  ac: true  },
       { id: '1403', cap: 72, x: 65.75, y:  8.08, w: 26.30, h: 82.31, light: false, ac: true  },
-      { id: 'STR-E', cap: 0, kind: 'svc', x: 92.05, y:  8.08, w:  5.28, h: 82.31, light: false, ac: false },
     ],
   },
   
@@ -211,7 +213,6 @@ function gboxBg(room, selected) {
 function GroupBox({ room, selected, onClick, onToggle }) {
   const st    = statusOf(room)
   const isWC  = room.kind === 'wc'
-  const isSvc = room.kind === 'svc'
   const color = gboxColor(room, selected)
   const bg    = gboxBg(room, selected)
   const br    = 6
@@ -221,7 +222,7 @@ function GroupBox({ room, selected, onClick, onToggle }) {
     border: `2px solid ${color}`, pointerEvents: 'none',
   }
 
-  const label    = isWC ? 'WC' : isSvc ? 'SVR' : ` ${room.id}`
+  const label    = isWC ? 'WC' : ` ${room.id}`
   const liveText = st === 'on' ? 'เปิด' : st === 'mix' ? 'บางส่วน' : 'ปิด'
 
   return (
